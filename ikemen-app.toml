@@ -1,0 +1,11 @@
+# 載せ場の札。main に入れて CI が通ると https://x-bot-analyzer.apps.ikemen.ltd に出る。
+# name は箱の登録表（/etc/ikemen-apps/apps.toml）の名前と同じにする。
+name = "x-bot-analyzer"
+# 主の入れ物のメモリ上限。解析のたびに Chrome（Selenium）を起こすので小さくできない。
+# Fly.io 版は 2048MB の機械で動いているが、Chrome 1つと gunicorn 1 worker なら 768m に収まる見込み。
+memory = "768m"
+# 具合の道。/health は呼ばれるたびに Chrome を起こそうとする（scraper.is_ready）ので使わない。
+# / は {"status":"running"} を返すだけで、外（X・Gemini・Claude）を呼ばない。
+health = "/"
+# Chrome 入りの像は大きく、初回の起動に時間がかかるので余裕を見る。
+health_timeout = 180
